@@ -95,6 +95,7 @@ PAC_filter <- function(PAC, nucleotide_range=NULL, threshold=0, coverage=0,
   
 
   ## Check S4
+  input_pac <- PAC
   if(isS4(PAC)){
     tp <- "S4"
     PAC_norm <- PAC@norm
@@ -346,7 +347,7 @@ PAC_filter <- function(PAC, nucleotide_range=NULL, threshold=0, coverage=0,
       answer <- readline(prompt="Continute with this filter? [Y/n]")
       if(!(answer %in% c("Y","y"))){
         cat(paste0("\n-- Script was terminated by user.\n"))
-        return(invisible(NULL))
+        return(invisible(input_pac))
       }
     }
     
