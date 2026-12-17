@@ -303,6 +303,15 @@ make_trim <- function(input, output, indels=TRUE, concat=12, check_mem=FALSE,
          " versions of \ncutadapt and fastq_quality_filter.")   
   }
   
+  ##### Warning concerning sequences with adaptor shorter than 5 nt ######
+  if (!is.null(adapt_3)) {
+    cat(
+      "\nWARNING: Inserts with 5 or fewer adapter nucleotides may be incorrectly trimmed or discarded.",
+      "\nIf these sequences are of interest, please consider using an external adapter trimming tool.\n",
+      sep = ""
+    )
+  }
+  
   ##### Enter parallel loops and reading fastq #########################     
   cat("\nNow entering the parallel trimming loop (R may stop respond) ...")
   cat(paste0("\n(progress may be followed in: ", output, ")"))
